@@ -24,7 +24,7 @@ publish = false
 insta = "=1.49.0"
 schemars = "=1.2.3"
 serde = { version = "=1.0.229", features = ["derive"] }
-serde_json = "=1.0.154"
+serde_json = "=1.0.157"
 serde_path_to_error = "=0.1.20"
 sha2 = { version = "=0.11.1", default-features = false }
 spokenpath_announce = { path = "crates/spokenpath_announce" }
