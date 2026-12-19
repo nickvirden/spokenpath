@@ -44,6 +44,20 @@ pnpm check
 [checks table in AGENTS.md](AGENTS.md#checks) lists each one with its own command. CI runs the same
 checks on every pull request, plus a lint of the pull request title.
 
+### Check local Markdown links
+
+The separate `markdown-links` CI job checks a fresh checkout on every pull request,
+including changes that only rename a linked file. To reproduce it in a clean checkout
+with a Python 3.12 virtual environment active:
+
+```sh
+python -m pip install --only-binary=:all: --no-deps --require-hashes -r .github/requirements-docs.txt
+packready check-links .
+```
+
+The scan reads local files without contacting linked sites. It checks the file in
+`guide.md#start` but does not validate heading names or page-only fragments.
+
 ## Commits and pull request titles
 
 Every commit message and every pull request title is a
